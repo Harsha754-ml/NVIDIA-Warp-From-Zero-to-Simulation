@@ -47,8 +47,9 @@ def save_gif(
     frames: Sequence[np.ndarray],
     path: Path,
     fps: int = 24,
-    width: int = 720,
-    colors: int = 128,
+    width: int = 640,
+    colors: int = 96,
+    max_frames: int = 72,
 ) -> Path:
     """Save an optimized, GitHub-friendly animated GIF using adaptive palette quantization."""
     if not frames:
@@ -56,8 +57,17 @@ def save_gif(
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
+    # Subsample evenly when long so GIF stays crisp yet lightweight for GitHub READMEs
+    if len(frames) > max_frames:
+        idxs = np.linspace(0, len(frames) - 1, max_frames, dtype=int)
+        used = [frames[int(i)] for i in idxs]
+        eff_fps = max(8, int(round(fps * (max_frames / len(frames)))))
+    else:
+        used = list(frames)
+        eff_fps = fps
+
     # Quantize with a shared palette derived from sampled frames for clean colors & small size
-    resized = [_resize_frame(f, width) for f in frames]
+    resized = [_resize_frame(f, width) for f in used]
     pil_frames = [Image.fromarray(f) for f in resized]
 
     sample_indices = np.linspace(0, len(pil_frames) - 1, min(8, len(pil_frames)), dtype=int)
@@ -73,7 +83,7 @@ def save_gif(
         for img in pil_frames
     ]
 
-    duration_ms = max(20, int(round(1000.0 / max(1, fps))))
+    duration_ms = max(20, int(round(1000.0 / max(1, eff_fps))))
     quantized[0].save(
         path,
         save_all=True,

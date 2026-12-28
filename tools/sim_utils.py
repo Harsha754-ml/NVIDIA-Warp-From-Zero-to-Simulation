@@ -28,7 +28,7 @@ PRESETS: dict[str, dict[str, Any]] = {
     },
     "medium": {
         "scale": 1.0,
-        "gif_width": 760,
+        "gif_width": 640,
         "video_width": 1280,
         "video_height": 720,
         "fps": 24,
