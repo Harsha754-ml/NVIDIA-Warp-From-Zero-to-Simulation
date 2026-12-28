@@ -1,0 +1,41 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Warp & CUDA caches
+.warp_cache/
+*.ptx
+*.cubin
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary simulation artifacts & oversized raw frame sequences
+tmp/
+scratch/
+*.npy
+*.npz
+raw_frames/
+*.tmp
+
+# Keep curated outputs tracked, ignore scratch exports
+outputs/custom/

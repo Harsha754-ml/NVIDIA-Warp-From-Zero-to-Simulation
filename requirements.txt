@@ -1,0 +1,20 @@
+# Core GPU computing (verified with Warp 1.20.1 on Python 3.12 / CUDA 13.x)
+warp-lang>=1.10,<2.0
+numpy>=1.26,<3.0
+
+# Visualization & image/GIF export
+matplotlib>=3.8,<4.0
+pillow>=10.0,<14.0
+
+# MP4 video export (bundles ffmpeg binary so no system install is required)
+imageio>=2.34,<3.0
+imageio-ffmpeg>=0.5,<1.0
+
+# System info for reproducible benchmarks
+psutil>=5.9,<8.0
+
+# Interactive OpenGL lessons (lessons/06-12)
+pyglet>=2.0,<3.0
+
+# Testing
+pytest>=8.0,<10.0
