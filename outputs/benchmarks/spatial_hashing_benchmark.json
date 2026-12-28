@@ -1,0 +1,53 @@
+{
+  "system": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_cores_logical": 20,
+    "warp_version": "1.20.1",
+    "numpy_version": "2.5.5",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_arch": "sm_89",
+    "gpu_vram_gb": 6.0,
+    "ram_gb": 15.63
+  },
+  "radius": 0.55,
+  "results": [
+    {
+      "n": 500,
+      "cpu_hash_ms": 0.1566,
+      "cpu_brute_ms": 0.2028,
+      "cuda:0_hash_ms": 0.0801,
+      "cuda:0_brute_ms": 0.0294
+    },
+    {
+      "n": 1000,
+      "cpu_hash_ms": 0.2759,
+      "cpu_brute_ms": 0.8044,
+      "cuda:0_hash_ms": 0.0782,
+      "cuda:0_brute_ms": 0.0575
+    },
+    {
+      "n": 2000,
+      "cpu_hash_ms": 0.6195,
+      "cpu_brute_ms": 3.3039,
+      "cuda:0_hash_ms": 0.0893,
+      "cuda:0_brute_ms": 0.1164
+    },
+    {
+      "n": 4000,
+      "cpu_hash_ms": 1.503,
+      "cpu_brute_ms": 13.1369,
+      "cuda:0_hash_ms": 0.1087,
+      "cuda:0_brute_ms": 0.2323
+    },
+    {
+      "n": 8000,
+      "cpu_hash_ms": 4.1175,
+      "cpu_brute_ms": 54.6147,
+      "cuda:0_hash_ms": 0.2175,
+      "cuda:0_brute_ms": 0.4739
+    }
+  ]
+}

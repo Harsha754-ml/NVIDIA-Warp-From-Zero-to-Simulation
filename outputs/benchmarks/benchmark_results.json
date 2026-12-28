@@ -1,0 +1,46 @@
+{
+  "system": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_cores_logical": 20,
+    "warp_version": "1.20.1",
+    "numpy_version": "2.5.5",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_arch": "sm_89",
+    "gpu_vram_gb": 6.0,
+    "ram_gb": 15.63
+  },
+  "methodology": "Median wall-clock time after JIT warm-up with explicit wp.synchronize().",
+  "results": [
+    {
+      "workload": "SAXPY (4M float32)",
+      "size": 4000000,
+      "cpu_ms": 1.7042,
+      "cuda:0_ms": 0.2958,
+      "speedup": 5.8
+    },
+    {
+      "workload": "Trig Field (500K\u00d78)",
+      "size": 500000,
+      "cpu_ms": 140.9324,
+      "cuda:0_ms": 0.0778,
+      "speedup": 1811.5
+    },
+    {
+      "workload": "HashGrid Query (16K)",
+      "size": 16000,
+      "cpu_ms": 7.4601,
+      "cuda:0_ms": 0.2168,
+      "speedup": 34.4
+    },
+    {
+      "workload": "N-Body (2,048 pairs\u00b2)",
+      "size": 2048,
+      "cpu_ms": 6.2024,
+      "cuda:0_ms": 0.233,
+      "speedup": 26.6
+    }
+  ]
+}
